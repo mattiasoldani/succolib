@@ -14,15 +14,15 @@ class cAkDataset:
         nameFormat,
         fileIndex,
         treeName = "t",
-        varlist = [],
-        treeMap = {},
-        asciiMap = [],
+        varlist = (),
+        treeMap = None,
+        asciiMap = None,
         chunksize = 100,
         nLinesEv = 1,
         fileIndexName = "iIndex",
-        descFrac = {},
+        descFrac = None,
         nEvMax = 10000000000,
-        mirrorMap = {},
+        mirrorMap = None,
         bVerbose = False,
         bProgress = False,
     ):
@@ -34,17 +34,17 @@ class cAkDataset:
         self.fileIndex = fileIndex
         
         self.treeName = treeName
-        self.varlist = varlist
-        self.treeMap = treeMap
-        self.treeMap = treeMap
-        self.asciiMap = asciiMap
+        # Keep the default list editable and preserve None for all ROOT branches.
+        self.varlist = list(varlist) if isinstance(varlist, tuple) else varlist
+        self.treeMap = {} if treeMap is None else treeMap
+        self.asciiMap = [] if asciiMap is None else asciiMap
         self.chunksize = int(chunksize)
         self.nLinesEv = nLinesEv
         self.fileIndexName = fileIndexName
-        self.descFrac = descFrac
+        self.descFrac = {} if descFrac is None else descFrac
         self.nEvMax = int(nEvMax)
         self.bVerbose = bVerbose
-        self.mirrorMap = mirrorMap
+        self.mirrorMap = {} if mirrorMap is None else mirrorMap
         self.bProgress = bProgress
 
         # calculated attributes:
