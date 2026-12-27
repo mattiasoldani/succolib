@@ -55,11 +55,14 @@ def asciiToDfMulti(
         asciiMap,
         fileIndexName = "iIndex",
         nLinesEv = 1,
-        descFrac = {},
-        mirrorMap = {},
+        descFrac = None,
+        mirrorMap = None,
         bVerbose = False,
         bProgress = False,
 ):
+
+    if descFrac is None:
+        descFrac = {}
 
     t0 = time.time()  # chronometer start
     df = pd.DataFrame()
@@ -71,7 +74,7 @@ def asciiToDfMulti(
         dfTemp, _ = asciiToDf(nameFormat.replace("XXXXXX", iIndex), asciiMap, nLinesEv, descFrac[iIndex], bVerbose=bVerbose, bProgress=bProgress)
 
         # data mirroring according to mirrorMap, which differs from iLayer to iLayer
-        if iIndex in mirrorMap:
+        if mirrorMap is not None and iIndex in mirrorMap:
             if bVerbose:
                 print("mirroring (from mirror map given) "+str(mirrorMap[iIndex]))
             dfTemp = dfMirror(dfTemp, mirrorMap[iIndex])
@@ -146,12 +149,15 @@ def asciiToAkMulti(
         asciiMap,
         nLinesEv = 1,
         fileIndexName = "iIndex",
-        descFrac = {},
+        descFrac = None,
         nEvMax = int(1e10),
-        mirrorMap = {},
+        mirrorMap = None,
         bVerbose = False,
         bProgress = False,
 ):
+
+    if descFrac is None:
+        descFrac = {}
 
     t0 = time.time()  # chronometer start
     df = ak.Array([])
@@ -163,7 +169,7 @@ def asciiToAkMulti(
         dfTemp, _ = asciiToAk(nameFormat.replace("XXXXXX", iIndex), asciiMap, nLinesEv, descFrac[iIndex], nEvMax, bVerbose=bVerbose, bProgress=bProgress)
         
         # data mirroring according to mirrorMap, which differs from iLayer to iLayer
-        if iIndex in mirrorMap:
+        if mirrorMap is not None and iIndex in mirrorMap:
             if bVerbose:
                 print("mirroring (from mirror map given) "+str(mirrorMap[iIndex]))
             dfTemp = akMirror(dfTemp, mirrorMap[iIndex])

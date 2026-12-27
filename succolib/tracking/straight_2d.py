@@ -36,13 +36,13 @@ class cTrack:
         x0,
         y0,
         z,
-        mirrorX = [False, False],
-        mirrorY = [False, False],
-        shiftMirrorX = [0, 0],
-        shiftMirrorY = [0, 0],
+        mirrorX = (False, False),
+        mirrorY = (False, False),
+        shiftMirrorX = (0, 0),
+        shiftMirrorY = (0, 0),
         shiftThX = 0,
         shiftThY = 0,
-        dictProjections = {},
+        dictProjections = None,
     ):
         
         # attributes set via input:
@@ -60,7 +60,7 @@ class cTrack:
         self.shiftThX = shiftThX
         self.shiftThY = shiftThY
         
-        self.dictProjections = dictProjections
+        self.dictProjections = {} if dictProjections is None else dictProjections
         
         # calculated attributes:
         

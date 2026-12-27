@@ -14,12 +14,15 @@ def rootToDfMulti(
         fileIndex,
         treeName = "t",
         fileIndexName = "iIndex",
-        descFrac = {},
-        treeMap = {},
-        mirrorMap = {},
+        descFrac = None,
+        treeMap = None,
+        mirrorMap = None,
         bVerbose = False,
         bProgress = False,
 ):
+
+    if descFrac is None:
+        descFrac = {}
 
     t0 = time.time()  # chronometer start
     df = pd.DataFrame()
@@ -38,14 +41,14 @@ def rootToDfMulti(
             dfTemp = dfTemp.append(dfTemp0[dfTemp0.index % int(1 / descFrac[iIndex]) == 0], ignore_index=True, sort=False)
 
         # data reshaping: removing the square brackets in the names & remapping all the names according to treeMap
-        if len(treeMap)>0:
+        if treeMap:
             if bVerbose:
                 print("remapping some ROOT tree variables (from tree map given)")
             if dfTemp.shape[0] > 0:
                 dfTemp = dfReshape(dfTemp, treeMap, True)
 
         # data mirroring according to mirrorMap, which differs from iLayer to iLayer
-        if iIndex in mirrorMap:
+        if mirrorMap is not None and iIndex in mirrorMap:
             if bVerbose:
                 print("mirroring (from mirror map given) "+str(mirrorMap[iIndex]))
             if dfTemp.shape[0] > 0:
@@ -74,16 +77,19 @@ def rootToAkMulti(
         nameFormat,
         fileIndex,
         treeName = "t",
-        varlist = [],
-        treeMap = {},
+        varlist = (),
+        treeMap = None,
         chunksize = 100,
         fileIndexName = "iIndex",
-        descFrac = {},
+        descFrac = None,
         nEvMax = 10000000000,
-        mirrorMap = {},
+        mirrorMap = None,
         bVerbose = False,
         bProgress = False,
 ):
+
+    if descFrac is None:
+        descFrac = {}
 
     t0 = time.time()  # chronometer start
     df = ak.Array([])
@@ -107,14 +113,14 @@ def rootToAkMulti(
                 dfTemp = ak.concatenate((dfTemp, chunk[0:int(len(chunk) * descFrac[iIndex])]))
 
         # data reshaping: removing the square brackets in the names & remapping all the names according to treeMap
-        if len(treeMap)>0:
+        if treeMap:
             if bVerbose:
                 print("remapping some ROOT tree variables (from tree map given)")
             if len(dfTemp) > 0:
                 dfTemp = akReshape(dfTemp, treeMap, True)
 
         # data mirroring according to mirrorMap, which differs from iLayer to iLayer
-        if iIndex in mirrorMap:
+        if mirrorMap is not None and iIndex in mirrorMap:
             if bVerbose:
                 print("mirroring (from mirror map given) "+str(mirrorMap[iIndex]))
             if dfTemp.shape[0] > 0:

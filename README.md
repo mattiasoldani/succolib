@@ -34,8 +34,8 @@ asciiToDfMulti(
     asciiMap,
     fileIndexName = "iIndex",
     nLinesEv = 1,
-    descFrac = {},
-    mirrorMap = {},
+    descFrac = None,
+    mirrorMap = None,
     bVerbose = False,
     bProgress = False,
 )
@@ -48,8 +48,8 @@ npzToDfMulti(
     arrayName,
     fileIndexName = "iIndex",
     nLinesEv = 1,
-    descFrac = {},
-    mirrorMap = {},
+    descFrac = None,
+    mirrorMap = None,
     bVerbose = False,
     bProgress = False,
 )
@@ -61,9 +61,9 @@ rootToDfMulti(
     fileIndex,
     treeName,
     fileIndexName = "iIndex",
-    descFrac = {},
-    treeMap = {},
-    mirrorMap = {},
+    descFrac = None,
+    treeMap = None,
+    mirrorMap = None,
     bVerbose = False,
     bProgress = False,
 )
@@ -250,9 +250,9 @@ asciiToAkMulti(
     asciiMap,
     nLinesEv = 1,
     fileIndexName = "iIndex",
-    descFrac = {},
+    descFrac = None,
     nEvMax = 10000000000,
-    mirrorMap = {},
+    mirrorMap = None,
     bVerbose = False,
     bProgress = False,
 )
@@ -263,18 +263,18 @@ rootToAkMulti(
     nameFormat,
     fileIndex,
     treeName = "t",
-    varlist = [],
-    treeMap = {},
+    varlist = (),
+    treeMap = None,
     chunksize = 100,
     fileIndexName = "iIndex",
-    descFrac = {},
+    descFrac = None,
     nEvMax = 10000000000,
-    mirrorMap = {},
+    mirrorMap = None,
     bVerbose = False,
     bProgress = False,
 )
 ```
-allow the content of formatted text files and ROOT tree files to be stored in [Awkward Arrays](https://awkward-array.org/). Most of the arguments are identical to those of the other input functions, as well as the function output. `varlist` is a list of names of the branches to be retrieved from the ROOT trees. `nEvMax` is the maximum number of events to be read, after which the file opening procedure is interrupted.
+allow the content of formatted text files and ROOT tree files to be stored in [Awkward Arrays](https://awkward-array.org/). Most of the arguments are identical to those of the other input functions, as well as the function output. For ROOT files, pass the branch names in `varlist` or set `varlist = None` to read all branches. `nEvMax` is the maximum number of events to be read, after which the file opening procedure is interrupted.
 
 ##### Datasets
 
@@ -285,20 +285,20 @@ cAkDataset(
     nameFormat,
     fileIndex,
     treeName = "t",
-    varlist = [],
-    treeMap = {},
-    asciiMap = [],
+    varlist = (),
+    treeMap = None,
+    asciiMap = None,
     chunksize = 100,
     nLinesEv = 1,
     fileIndexName = "iIndex",
-    descFrac = {},
+    descFrac = None,
     nEvMax = 10000000000,
-    mirrorMap = {},
+    mirrorMap = None,
     bVerbose = False,
     bProgress = False,
 )
 ```
-is a practical container in which the data from input files can be stored as Awkward Arrays, together with some metadata. The input file type is selected by setting `varlist = "ASCII"` (`"ROOT"`) for formatted text files (ROOT tree files). All the other arguments are the same as in the input functions. Depending on the input file type, some of the arguments might be unused.
+is a practical container in which the data from input files can be stored as Awkward Arrays, together with some metadata. Set `dataType` to `"ASCII"` for formatted text files or `"ROOT"` for ROOT trees. Each dataset starts with its own empty lists and dictionaries for any omitted configuration options. All the other arguments are the same as in the input functions. Depending on the input file type, some of the arguments might be unused.
 
 The event array is stored in the `data` attribute. Other class attributes store some contextual information on the dataset. Once instantiated, the (empty) `cAkDataset` object is filled with the requested data using the `open()` method. Methods are also available to add new variables to the dataset (`add_vars(dict_vars)`) and to apply cuts to (a copy of) it (`cut_copy(condition)`) modifying the dataset metadata accordingly. Details on the behaviour of the class attributes and methods can be found in comments to the source code.
 
@@ -310,13 +310,13 @@ cTrack(
     x0,
     y0,
     z,
-    mirrorX = [False, False],
-    mirrorY = [False, False],
-    shiftMirrorX = [0, 0],
-    shiftMirrorY = [0, 0],
+    mirrorX = (False, False),
+    mirrorY = (False, False),
+    shiftMirrorX = (0, 0),
+    shiftMirrorY = (0, 0),
     shiftThX = 0,
     shiftThY = 0,
-    dictProjections = {},
+    dictProjections = None,
 )
 ```
 has been added to ease linear track calculation. Here
